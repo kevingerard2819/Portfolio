@@ -1,0 +1,417 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+
+import { experience, focusAreas, projects, site, skills, stats } from '../data/content';
+
+const navLinks = [
+	{ label: 'Resume', href: '/resume' },
+	{ label: 'Projects', href: '/projects' },
+	{ label: 'Skills', href: '#skills' },
+	{ label: 'Contact', href: '#contact' }
+];
+
+const topSkills = skills.slice(0, 8);
+const focusAreaStyles = {
+	cyan: {
+		card: 'border-cyan-400/20 bg-cyan-400/8',
+		pill: 'border-cyan-400/20 bg-cyan-400/10 text-cyan-200'
+	},
+	emerald: {
+		card: 'border-emerald-400/20 bg-emerald-400/8',
+		pill: 'border-emerald-400/20 bg-emerald-400/10 text-emerald-200'
+	},
+	fuchsia: {
+		card: 'border-fuchsia-400/20 bg-fuchsia-400/8',
+		pill: 'border-fuchsia-400/20 bg-fuchsia-400/10 text-fuchsia-200'
+	}
+} as const;
+
+const accentStyles = {
+	cyan: {
+		card: 'border-cyan-400/20 bg-cyan-400/8',
+		pill: 'border-cyan-400/20 bg-cyan-400/10 text-cyan-200',
+		bar: 'bg-cyan-300'
+	},
+	emerald: {
+		card: 'border-emerald-400/20 bg-emerald-400/8',
+		pill: 'border-emerald-400/20 bg-emerald-400/10 text-emerald-200',
+		bar: 'bg-emerald-300'
+	},
+	fuchsia: {
+		card: 'border-fuchsia-400/20 bg-fuchsia-400/8',
+		pill: 'border-fuchsia-400/20 bg-fuchsia-400/10 text-fuchsia-200',
+		bar: 'bg-fuchsia-300'
+	}
+} as const;
+---
+
+<Layout title={`${site.name} | ${site.title}`} description={site.description}>
+	<div class="relative">
+		<div class="pointer-events-none absolute inset-0 overflow-hidden">
+			<div class="absolute -top-24 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-fuchsia-500/20 blur-3xl" />
+			<div class="absolute -bottom-24 left-1/4 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-cyan-400/15 blur-3xl" />
+			<div class="absolute right-0 top-56 h-[420px] w-[420px] rounded-full bg-emerald-400/10 blur-3xl" />
+		</div>
+
+		<SiteHeader brandLabel={site.name} brandHref="#top" links={navLinks} />
+
+		<main id="top" class="relative mx-auto max-w-5xl px-6 pb-20 pt-14">
+			<section class="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
+				<div>
+					<div class="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-950/50 px-3 py-1 text-xs font-medium tracking-wide text-zinc-300">
+						<span class="h-2 w-2 rounded-full bg-emerald-400" />
+						Full-stack, DevOps, and AI-powered software
+					</div>
+					<p class="mt-5 text-sm font-medium text-zinc-300">{site.title}</p>
+					<h1 class="mt-3 max-w-3xl text-balance text-4xl font-semibold tracking-tight text-zinc-50 md:text-6xl">
+						Hi, I’m {site.name}.
+					</h1>
+					<p class="mt-4 max-w-2xl text-pretty text-lg leading-8 text-zinc-200">
+						I build scalable products, automation systems, and intelligent tools that balance strong engineering with a clean user experience.
+					</p>
+
+					<div class="mt-4 max-w-2xl text-pretty text-base leading-7 text-zinc-300">
+						{site.bio
+							.split('\n\n')
+							.filter(Boolean)
+							.map((para) => (
+								<p class="mt-4 first:mt-0">{para}</p>
+							))}
+					</div>
+
+					<div class="mt-6 flex flex-wrap gap-2">
+						{topSkills.map((skill) => (
+							<span class="rounded-full border border-zinc-800 bg-zinc-950/40 px-3 py-1 text-xs font-medium text-zinc-200">
+								{skill}
+							</span>
+						))}
+					</div>
+
+					<div class="mt-6 flex flex-wrap gap-3">
+						<a
+							href="/projects"
+							class="inline-flex items-center justify-center rounded-lg bg-zinc-50 px-4 py-2 text-sm font-semibold text-zinc-950 hover:bg-zinc-200"
+						>
+							View projects
+						</a>
+						<a
+							href="/resume"
+							class="inline-flex items-center justify-center rounded-lg border border-zinc-800 bg-zinc-950/40 px-4 py-2 text-sm font-semibold text-zinc-100 hover:bg-zinc-900/60"
+						>
+							Resume
+						</a>
+						<a
+							href={`mailto:${site.email}`}
+							class="inline-flex items-center justify-center rounded-lg border border-zinc-800 bg-zinc-950/40 px-4 py-2 text-sm font-semibold text-zinc-100 hover:bg-zinc-900/60"
+						>
+							Email me
+						</a>
+					</div>
+				</div>
+
+				<div class="space-y-4">
+					<div class="overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-950/50 p-5 shadow-[0_20px_60px_rgba(0,0,0,0.35)]">
+						<div class="flex items-center justify-between gap-4">
+							<div>
+								<p class="text-sm font-semibold text-zinc-100">Quick Snapshot</p>
+							</div>
+							<div class="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-cyan-200">
+								Start Here
+							</div>
+						</div>
+
+						<div class="mt-5 grid grid-cols-2 gap-3">
+							{stats.map((stat) => (
+								<div class="rounded-2xl border border-zinc-800 bg-zinc-950/70 p-4">
+									<p class="text-2xl font-semibold tracking-tight text-zinc-50">{stat.value}</p>
+									<p class="mt-1 text-sm font-medium text-zinc-200">{stat.label}</p>
+									<p class="mt-2 text-xs leading-5 text-zinc-400">{stat.detail}</p>
+								</div>
+							))}
+						</div>
+					</div>
+
+					<div class="rounded-3xl border border-zinc-800 bg-zinc-950/40 p-5">
+						<p class="text-sm font-semibold text-zinc-100">Best Next Clicks</p>
+						<div class="mt-4 space-y-3 text-sm">
+							<a class="flex items-center justify-between rounded-2xl border border-zinc-800 bg-zinc-950/60 px-4 py-3 text-zinc-200 hover:border-zinc-700 hover:text-zinc-100" href="/resume">
+								<span>View resume</span>
+								<span class="text-zinc-500">/resume</span>
+							</a>
+							<a class="flex items-center justify-between rounded-2xl border border-zinc-800 bg-zinc-950/60 px-4 py-3 text-zinc-200 hover:border-zinc-700 hover:text-zinc-100" href="/projects">
+								<span>Browse featured work</span>
+								<span class="text-zinc-500">/projects</span>
+							</a>
+							{site.social.map((link) => (
+								<a
+									class="flex items-center justify-between rounded-2xl border border-zinc-800 bg-zinc-950/60 px-4 py-3 text-zinc-200 hover:border-zinc-700 hover:text-zinc-100"
+									href={link.url}
+									target="_blank"
+									rel="noreferrer"
+								>
+									<span>{link.label}</span>
+									<span class="text-zinc-500">open</span>
+								</a>
+							))}
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="mt-16">
+				<div class="flex items-end justify-between gap-6">
+					<div>
+						<p class="text-sm font-medium uppercase tracking-[0.2em] text-zinc-400">What I Bring</p>
+						<h2 class="mt-2 text-2xl font-semibold tracking-tight text-zinc-50">Areas I like to build in</h2>
+					</div>
+				</div>
+
+				<div class="mt-6 grid gap-4 lg:grid-cols-3">
+					{focusAreas.map((area) => {
+						const style = focusAreaStyles[area.accent];
+
+						return (
+							<article class={`rounded-3xl border p-5 shadow-[0_18px_50px_rgba(0,0,0,0.2)] ${style.card}`}>
+								<div class={`inline-flex rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] ${style.pill}`}>
+									Focus Area
+								</div>
+								<h3 class="mt-4 text-lg font-semibold text-zinc-50">{area.title}</h3>
+								<p class="mt-3 text-sm leading-6 text-zinc-300">{area.description}</p>
+								<ul class="mt-4 space-y-3 text-sm text-zinc-200">
+									{area.points.map((point) => (
+										<li class="flex gap-3">
+											<span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-zinc-200/80" />
+											<span>{point}</span>
+										</li>
+									))}
+								</ul>
+							</article>
+						);
+					})}
+				</div>
+			</section>
+
+			<section id="experience" class="mt-16">
+				<div class="flex items-end justify-between gap-6">
+					<div>
+						<p class="text-sm font-medium uppercase tracking-[0.2em] text-zinc-400">Experience</p>
+						<h2 class="mt-2 text-2xl font-semibold tracking-tight text-zinc-50">What I’ve been working on</h2>
+						<p class="mt-2 max-w-2xl text-sm text-zinc-300">
+							A quick view of the academic, internship, and hands-on project work shaping my engineering background.
+						</p>
+					</div>
+				</div>
+
+				<div class="mt-6 grid gap-4">
+					{experience.map((item) => {
+						const style = accentStyles[item.accent];
+
+						return (
+							<article class={`relative overflow-hidden rounded-3xl border p-5 shadow-[0_18px_50px_rgba(0,0,0,0.18)] ${style.card}`}>
+								<div class={`absolute left-0 top-0 h-full w-1.5 ${style.bar}`} />
+								<div class="ml-2">
+									<div class="flex flex-wrap items-center justify-between gap-3">
+										<div>
+											<div class={`inline-flex rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] ${style.pill}`}>
+												{item.period}
+											</div>
+											<h3 class="mt-4 text-lg font-semibold text-zinc-50">{item.title}</h3>
+											<p class="mt-1 text-sm font-medium text-zinc-300">{item.org}</p>
+										</div>
+									</div>
+
+									<p class="mt-4 max-w-3xl text-sm leading-6 text-zinc-300">{item.summary}</p>
+
+									<ul class="mt-4 grid gap-3 text-sm text-zinc-200 md:grid-cols-3">
+										{item.highlights.map((highlight) => (
+											<li class="rounded-2xl border border-zinc-800/70 bg-zinc-950/55 px-4 py-3 leading-6">
+												{highlight}
+											</li>
+										))}
+									</ul>
+								</div>
+							</article>
+						);
+					})}
+				</div>
+			</section>
+
+			<section id="projects" class="mt-16">
+				<div class="flex items-end justify-between gap-6">
+					<div>
+						<p class="text-sm font-medium uppercase tracking-[0.2em] text-zinc-400">Featured Work</p>
+						<h2 class="text-2xl font-semibold tracking-tight text-zinc-50">Projects</h2>
+						<p class="mt-2 text-sm text-zinc-300">A few things I’ve built recently across analytics, AI, optimization, and product development.</p>
+					</div>
+				</div>
+
+				<div class="mt-6 grid gap-4 sm:grid-cols-2">
+					{projects.map((project, index) => (
+						<article class="group overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-950/40 p-5 transition duration-200 hover:-translate-y-1 hover:border-zinc-700 hover:bg-zinc-950/60">
+							<div class="mb-4 flex items-center justify-between gap-4">
+								<span class="rounded-full border border-zinc-800 bg-zinc-950 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
+									Featured {index + 1}
+								</span>
+								<div class="h-px flex-1 bg-gradient-to-r from-zinc-800 to-transparent" />
+							</div>
+							{project.imageUrl ? (
+								<img
+									src={project.imageUrl}
+									alt={project.imageAlt ?? project.name}
+									loading="lazy"
+									class="mb-4 aspect-[16/9] w-full rounded-2xl border border-zinc-800 bg-zinc-950 object-cover"
+								/>
+							) : null}
+							<h3 class="text-base font-semibold text-zinc-50">{project.name}</h3>
+							<p class="mt-2 text-sm leading-6 text-zinc-300">{project.description}</p>
+
+							<div class="mt-4 flex flex-wrap gap-2">
+								{project.tech.map((t) => (
+									<span class="rounded-full border border-zinc-800 bg-zinc-950 px-2.5 py-1 text-xs text-zinc-200">
+										{t}
+									</span>
+								))}
+							</div>
+
+							<div class="mt-5 flex flex-wrap gap-3 text-sm">
+								{project.liveUrl ? (
+									<a class="font-semibold text-zinc-100 hover:text-zinc-200" href={project.liveUrl} target="_blank" rel="noreferrer">
+										Live
+									</a>
+								) : null}
+								{project.repoUrl ? (
+									<a class="font-semibold text-zinc-100 hover:text-zinc-200" href={project.repoUrl} target="_blank" rel="noreferrer">
+										Code
+									</a>
+								) : null}
+							</div>
+						</article>
+					))}
+				</div>
+			</section>
+
+			<section id="skills" class="mt-16">
+				<p class="text-sm font-medium uppercase tracking-[0.2em] text-zinc-400">Toolkit</p>
+				<h2 class="text-2xl font-semibold tracking-tight text-zinc-50">Skills</h2>
+				<p class="mt-2 text-sm text-zinc-300">Tools and technologies I use.</p>
+
+				<div class="mt-6 flex flex-wrap gap-2">
+					{skills.map((skill) => (
+						<span class="rounded-full border border-zinc-800 bg-zinc-950/40 px-3 py-1.5 text-sm text-zinc-200">
+							{skill}
+						</span>
+					))}
+				</div>
+			</section>
+
+			<section id="contact" class="mt-16">
+				<div class="overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-950/40 p-6 shadow-[0_22px_70px_rgba(0,0,0,0.2)]">
+					<div class="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
+						<div>
+							<div class="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-200">
+								<span class="h-2 w-2 rounded-full bg-emerald-300" />
+								Open to opportunities
+							</div>
+							<h2 class="mt-4 text-2xl font-semibold tracking-tight text-zinc-50">Let’s talk</h2>
+							<p class="mt-3 max-w-xl text-sm leading-7 text-zinc-300">
+								I’m open to internships and full-time software engineering opportunities, especially work that blends strong product execution with full-stack, DevOps, or AI-driven problem solving.
+							</p>
+
+							<div class="mt-6 flex flex-wrap gap-3">
+								<a
+									href={`mailto:${site.email}`}
+									class="inline-flex items-center justify-center rounded-lg bg-zinc-50 px-4 py-2 text-sm font-semibold text-zinc-950 hover:bg-zinc-200"
+								>
+									Email Kevin
+								</a>
+								<a
+									href="/resume"
+									class="inline-flex items-center justify-center rounded-lg border border-zinc-800 bg-zinc-950/40 px-4 py-2 text-sm font-semibold text-zinc-100 hover:bg-zinc-900/60"
+								>
+									View resume
+								</a>
+								<button
+									type="button"
+									data-copy-email
+									data-email={site.email}
+									class="inline-flex items-center justify-center rounded-lg border border-zinc-800 bg-zinc-950/40 px-4 py-2 text-sm font-semibold text-zinc-100 hover:bg-zinc-900/60"
+								>
+									Copy email
+								</button>
+							</div>
+
+							<div class="mt-6 flex flex-wrap gap-2">
+								<span class="rounded-full border border-zinc-800 bg-zinc-950/50 px-3 py-1 text-xs font-medium text-zinc-300">
+									Full-stack roles
+								</span>
+								<span class="rounded-full border border-zinc-800 bg-zinc-950/50 px-3 py-1 text-xs font-medium text-zinc-300">
+									Software engineering internships
+								</span>
+								<span class="rounded-full border border-zinc-800 bg-zinc-950/50 px-3 py-1 text-xs font-medium text-zinc-300">
+									AI + DevOps projects
+								</span>
+							</div>
+						</div>
+
+						<div class="grid gap-3 sm:grid-cols-2">
+							<a
+								href={`mailto:${site.email}`}
+								class="rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4 text-sm text-zinc-200 hover:border-zinc-700 hover:text-zinc-100"
+							>
+								<p class="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">Email</p>
+								<p class="mt-3 font-medium">{site.email}</p>
+							</a>
+							<a
+								href={`tel:${site.phone}`}
+								class="rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4 text-sm text-zinc-200 hover:border-zinc-700 hover:text-zinc-100"
+							>
+								<p class="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">Phone</p>
+								<p class="mt-3 font-medium">{site.phoneDisplay}</p>
+							</a>
+							{site.social.map((link) => (
+								<a
+									href={link.url}
+									target="_blank"
+									rel="noreferrer"
+									class="rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4 text-sm text-zinc-200 hover:border-zinc-700 hover:text-zinc-100"
+								>
+									<p class="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">{link.label}</p>
+									<p class="mt-3 font-medium">Open profile</p>
+								</a>
+							))}
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<SiteFooter name={site.name} />
+		</main>
+	</div>
+</Layout>
+
+<script>
+	const copyEmailButton = document.querySelector<HTMLButtonElement>('[data-copy-email]');
+	if (copyEmailButton) {
+		const defaultLabel = copyEmailButton.textContent ?? 'Copy email';
+		const email = copyEmailButton.dataset.email ?? '';
+
+		copyEmailButton.addEventListener('click', async () => {
+			if (!email) return;
+
+			try {
+				await navigator.clipboard.writeText(email);
+				copyEmailButton.textContent = 'Copied';
+				window.setTimeout(() => {
+					copyEmailButton.textContent = defaultLabel;
+				}, 1600);
+			} catch {
+				copyEmailButton.textContent = 'Copy failed';
+				window.setTimeout(() => {
+					copyEmailButton.textContent = defaultLabel;
+				}, 1600);
+			}
+		});
+	}
+</script>

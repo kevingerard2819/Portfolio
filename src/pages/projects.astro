@@ -1,0 +1,71 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+
+import { projects, site } from '../data/content';
+
+const navLinks = [
+	{ label: 'Home', href: '/' },
+	{ label: 'Resume', href: '/resume' },
+	{ label: 'Contact', href: '/#contact' }
+];
+---
+
+<Layout title={`Projects | ${site.name}`} description="Explore selected software, AI, and dashboard projects by Kevin Gerard Thomas.">
+	<div class="relative">
+		<div class="pointer-events-none absolute inset-0 overflow-hidden">
+			<div class="absolute -top-24 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-fuchsia-500/20 blur-3xl" />
+			<div class="absolute -bottom-24 left-1/4 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-cyan-400/15 blur-3xl" />
+		</div>
+
+		<SiteHeader brandLabel={site.name} links={navLinks} />
+
+		<main class="relative mx-auto max-w-5xl px-6 pb-20 pt-14">
+			<div>
+				<h1 class="text-balance text-4xl font-semibold tracking-tight text-zinc-50 md:text-5xl">Projects</h1>
+				<p class="mt-4 max-w-2xl text-pretty text-base leading-7 text-zinc-300">A selection of things I’ve built.</p>
+			</div>
+
+			<div class="mt-10 grid gap-4 sm:grid-cols-2">
+				{projects.map((project) => (
+					<article class="rounded-2xl border border-zinc-800 bg-zinc-950/40 p-5">
+						{project.imageUrl ? (
+							<img
+								src={project.imageUrl}
+								alt={project.imageAlt ?? project.name}
+								loading="lazy"
+								class="mb-4 aspect-[16/9] w-full rounded-xl border border-zinc-800 bg-zinc-950 object-cover"
+							/>
+						) : null}
+						<h2 class="text-base font-semibold text-zinc-50">{project.name}</h2>
+						<p class="mt-2 text-sm leading-6 text-zinc-300">{project.description}</p>
+
+						<div class="mt-4 flex flex-wrap gap-2">
+							{project.tech.map((t) => (
+								<span class="rounded-full border border-zinc-800 bg-zinc-950 px-2.5 py-1 text-xs text-zinc-200">
+									{t}
+								</span>
+							))}
+						</div>
+
+						<div class="mt-5 flex flex-wrap gap-3 text-sm">
+							{project.liveUrl ? (
+								<a class="font-semibold text-zinc-100 hover:text-zinc-200" href={project.liveUrl} target="_blank" rel="noreferrer">
+									Live
+								</a>
+							) : null}
+							{project.repoUrl ? (
+								<a class="font-semibold text-zinc-100 hover:text-zinc-200" href={project.repoUrl} target="_blank" rel="noreferrer">
+									Code
+								</a>
+							) : null}
+						</div>
+					</article>
+				))}
+			</div>
+
+			<SiteFooter name={site.name} />
+		</main>
+	</div>
+</Layout>

@@ -1,0 +1,34 @@
+# build output
+dist/
+
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# environment variables
+.env
+.env.production
+
+# macOS-specific files
+.DS_Store
+
+# jetbrains setting folder
+.idea/
+
+.vercel
+.netlify/
+
+# local duplicate source assets kept outside the app's public folder
+/bits.png
+/ecom.png
+/maps.png
+/threat detection.jpg
+/kevin_g_thomas-res.pdf

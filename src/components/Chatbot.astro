@@ -1,0 +1,274 @@
+---
+import { projects, site, skills } from '../data/content';
+
+const quickPrompts = [
+	'What projects has Kevin built?',
+	'What skills does Kevin have?',
+	'How can I contact Kevin?',
+	'Where is the resume?'
+];
+---
+
+<div class="fixed bottom-5 right-5 z-50" data-chatbot>
+	<button
+		type="button"
+		class="inline-flex items-center gap-2 rounded-full bg-zinc-50 px-4 py-3 text-sm font-semibold text-zinc-950 shadow-lg hover:bg-zinc-200"
+		data-chatbot-toggle
+		aria-controls="chatbot-panel"
+		aria-expanded="false"
+	>
+		Ask Kevin
+	</button>
+
+	<div
+		id="chatbot-panel"
+		class="mt-3 hidden w-[min(92vw,390px)] overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950/95 shadow-2xl backdrop-blur"
+		data-chatbot-panel
+		role="dialog"
+		aria-label="Portfolio chatbot"
+	>
+		<div class="flex items-center justify-between border-b border-zinc-800 px-4 py-3">
+			<div>
+				<p class="text-sm font-semibold text-zinc-100">Portfolio Assistant</p>
+				<p class="text-xs text-zinc-400">Hard-coded answers for common questions</p>
+			</div>
+			<div class="flex items-center gap-2">
+				<button type="button" class="rounded-md px-2 py-1 text-xs font-semibold text-zinc-400 hover:text-zinc-100" data-chatbot-clear>
+					Clear
+				</button>
+				<button type="button" class="rounded-md px-2 py-1 text-sm font-semibold text-zinc-300 hover:text-zinc-100" data-chatbot-close>
+					Close
+				</button>
+			</div>
+		</div>
+
+		<div class="max-h-[360px] space-y-3 overflow-auto px-4 py-4" data-chatbot-messages aria-live="polite"></div>
+
+		<div class="border-t border-zinc-800 px-4 py-3">
+			<div class="mb-3 flex flex-wrap gap-2">
+				{quickPrompts.map((prompt) => (
+					<button
+						type="button"
+						class="rounded-full border border-zinc-800 bg-zinc-950 px-3 py-1 text-xs text-zinc-200 hover:bg-zinc-900"
+						data-quick={prompt}
+					>
+						{prompt}
+					</button>
+				))}
+			</div>
+
+			<form class="flex items-center gap-2" data-chatbot-form>
+				<input
+					type="text"
+					required
+					placeholder="Ask about projects, skills, resume..."
+					class="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-zinc-600"
+					data-chatbot-input
+				/>
+				<button
+					type="submit"
+					class="inline-flex items-center justify-center rounded-lg bg-zinc-50 px-3 py-2 text-sm font-semibold text-zinc-950 hover:bg-zinc-200"
+				>
+					Send
+				</button>
+			</form>
+		</div>
+	</div>
+</div>
+
+<script define:vars={{ site, projects, skills, quickPrompts }}>
+	const root = document.querySelector('[data-chatbot]');
+	if (!root) throw new Error('Chatbot root not found');
+
+	const toggleButton = root.querySelector('[data-chatbot-toggle]');
+	const panel = root.querySelector('[data-chatbot-panel]');
+	const closeButton = root.querySelector('[data-chatbot-close]');
+	const clearButton = root.querySelector('[data-chatbot-clear]');
+	const messagesEl = root.querySelector('[data-chatbot-messages]');
+	const form = root.querySelector('[data-chatbot-form]');
+	const input = root.querySelector('[data-chatbot-input]');
+	const quickButtons = root.querySelectorAll('[data-quick]');
+
+	if (!toggleButton || !panel || !closeButton || !clearButton || !messagesEl || !form || !input) {
+		throw new Error('Chatbot elements missing');
+	}
+
+	const projectList = projects;
+	const skillList = skills;
+	const starterPrompts = quickPrompts;
+	const githubUrl = site.social.find((link) => link.label.toLowerCase().includes('github'))?.url;
+	const linkedInUrl = site.social.find((link) => link.label.toLowerCase().includes('linkedin'))?.url;
+
+	let messages = [
+		{
+			role: 'bot',
+			text: `Hi! I can answer basic questions about ${site.name}'s projects, skills, resume, and contact info.`
+		}
+	];
+
+	function escapeHtml(text) {
+		return text
+			.replaceAll('&', '&amp;')
+			.replaceAll('<', '&lt;')
+			.replaceAll('>', '&gt;');
+	}
+
+	function linkify(text) {
+		return escapeHtml(text)
+			.replaceAll(/(https?:\/\/[^\s]+)/g, '<a class="underline" href="$1" target="_blank" rel="noreferrer">$1</a>')
+			.replaceAll(/\b([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})\b/g, '<a class="underline" href="mailto:$1">$1</a>')
+			.replaceAll(/(^|[\s(])((?:\/|#)[\w\-./#?=&%]+)/g, '$1<a class="underline" href="$2">$2</a>')
+			.replaceAll('\n', '<br />');
+	}
+
+	function render() {
+		messagesEl.innerHTML = messages
+			.map((message) => {
+				const bubbleClass =
+					message.role === 'user'
+						? 'ml-auto bg-zinc-50 text-zinc-950'
+						: 'mr-auto bg-zinc-900 text-zinc-100';
+
+				return `<div class="max-w-[85%] rounded-2xl px-3 py-2 text-sm leading-6 ${bubbleClass}">${linkify(message.text)}</div>`;
+			})
+			.join('');
+
+		messagesEl.scrollTop = messagesEl.scrollHeight;
+	}
+
+	function addMessage(role, text) {
+		messages.push({ role, text });
+		render();
+	}
+
+	function resetChat() {
+		messages = [
+			{
+				role: 'bot',
+				text: `Hi! I can answer basic questions about ${site.name}'s projects, skills, resume, and contact info.`
+			}
+		];
+		render();
+	}
+
+	function normalize(text) {
+		return text.toLowerCase().trim();
+	}
+
+	function listProjects() {
+		return projectList.map((project) => `- ${project.name}`).join('\n');
+	}
+
+	function projectReply(project) {
+		const parts = [
+			`${project.name}: ${project.description}`,
+			`Tech: ${project.tech.join(', ')}`
+		];
+
+		if (project.liveUrl) parts.push(`Live demo: ${project.liveUrl}`);
+		if (project.repoUrl) parts.push(`Code: ${project.repoUrl}`);
+
+		return parts.join('\n');
+	}
+
+	function getReply(question) {
+		const text = normalize(question);
+
+		if (!text) {
+			return 'Ask me about projects, skills, resume, or contact info.';
+		}
+
+		if (text.includes('hello') || text.includes('hi') || text.includes('hey')) {
+			return `Hi! Ask me about ${site.name}'s projects, skills, resume, or how to get in touch.`;
+		}
+
+		if (text.includes('resume') || text.includes('cv')) {
+			return `You can view the resume at /resume and download it from /resume.pdf.`;
+		}
+
+		if (
+			text.includes('contact') ||
+			text.includes('email') ||
+			text.includes('reach') ||
+			text.includes('phone') ||
+			text.includes('linkedin') ||
+			text.includes('github')
+		) {
+			return `Email: ${site.email}\nPhone: ${site.phoneDisplay}\nLinkedIn: ${linkedInUrl ?? '/#contact'}\nGitHub: ${githubUrl ?? '/#contact'}`;
+		}
+
+		if (text.includes('skill') || text.includes('stack') || text.includes('tech')) {
+			return `Kevin's core skills include ${skillList.join(', ')}.`;
+		}
+
+		if (text.includes('about') || text.includes('background') || text.includes('experience')) {
+			return `${site.name} is a ${site.title} focused on full-stack development, DevOps, and AI-powered solutions. He is currently pursuing a Master's at San Jose State University and has internship experience improving Unity deployment pipeline efficiency by 35%.`;
+		}
+
+		if (text.includes('project') || text.includes('portfolio') || text.includes('work')) {
+			return `Here are the main projects:\n${listProjects()}\n\nYou can also open /projects for the full list.`;
+		}
+
+		const matchedProject = projectList.find((project) => {
+			const name = project.name.toLowerCase();
+			return text.includes(name) || name.split(' ').some((part) => part.length > 3 && text.includes(part));
+		});
+
+		if (matchedProject) {
+			return projectReply(matchedProject);
+		}
+
+		if (text.includes('ai')) {
+			const bitSmart = projectList.find((project) => project.name.toLowerCase().includes('bitsmart'));
+			if (bitSmart) return projectReply(bitSmart);
+		}
+
+		return `I can answer basic questions about projects, skills, resume, background, and contact info. Try one of these:\n- What projects has Kevin built?\n- What skills does Kevin have?\n- How can I contact Kevin?\n- Where is the resume?`;
+	}
+
+	function openChat() {
+		panel.classList.remove('hidden');
+		toggleButton.setAttribute('aria-expanded', 'true');
+		window.setTimeout(() => input.focus(), 0);
+	}
+
+	function closeChat() {
+		panel.classList.add('hidden');
+		toggleButton.setAttribute('aria-expanded', 'false');
+	}
+
+	function handlePrompt(prompt) {
+		addMessage('user', prompt);
+		addMessage('bot', getReply(prompt));
+	}
+
+	toggleButton.addEventListener('click', () => {
+		if (panel.classList.contains('hidden')) openChat();
+		else closeChat();
+	});
+
+	closeButton.addEventListener('click', closeChat);
+	clearButton.addEventListener('click', resetChat);
+
+	quickButtons.forEach((button) => {
+		button.addEventListener('click', () => {
+			const prompt = button.getAttribute('data-quick');
+			if (!prompt) return;
+			handlePrompt(prompt);
+		});
+	});
+
+	form.addEventListener('submit', (event) => {
+		event.preventDefault();
+		const question = input.value.trim();
+		if (!question) return;
+		input.value = '';
+		handlePrompt(question);
+	});
+
+	document.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape') closeChat();
+	});
+
+	render();
+</script>
